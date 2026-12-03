@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Placement test: Your Way to Fluency</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap">
+<style>
+:root{--bg:#F2EBDD;--paper:#FBF7EE;--sand:#D8D1BF;--olive:#59634D;--ink:#292D29;--mut:#5d6257;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#222622;--paper:#2c312c;--sand:#454b43;--olive:#b9c4a3;--ink:#f2ebdd;--mut:#b9b6a8}}
+:root[data-theme="dark"]{--bg:#222622;--paper:#2c312c;--sand:#454b43;--olive:#b9c4a3;--ink:#f2ebdd;--mut:#b9b6a8}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px clamp(16px,5vw,40px) 70px}
+.tag{display:inline-block;background:#59634D;color:#fff;border-radius:999px;padding:3px 14px;font-size:14px;margin-bottom:10px}
+h1{font:400 clamp(32px,6vw,48px)/1.1 "DM Serif Display",Georgia,serif;margin:0 0 12px}
+.lead{font-size:18px;color:var(--mut);max-width:60ch}
+.q{background:var(--paper);border:1px solid var(--sand);border-left:8px solid var(--c,#59634D);border-radius:8px;padding:14px 18px;margin:12px 0}
+.q b{display:block;margin-bottom:6px}
+label.c{display:flex;gap:10px;margin:8px 0;cursor:pointer}label.c input{width:20px;height:20px;accent-color:#59634D;flex:none}
+input[type=text]{width:100%;max-width:360px;font:inherit;background:var(--paper);color:var(--ink);border:1.5px solid var(--sand);border-radius:6px;padding:10px}
+.btn{font:inherit;border:1.5px solid var(--olive);background:none;color:var(--ink);padding:10px 18px;border-radius:999px;cursor:pointer}.btn.solid{background:#59634D;color:#fff;border-color:#59634D}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.bar{height:10px;background:var(--sand);border-radius:99px;overflow:hidden;margin:6px 0 14px}.bar i{display:block;height:100%;background:#59634D;border-radius:99px;transition:width .2s}
+.res{border-radius:18px;padding:22px;color:#fff;background:#59634D;margin:18px 0;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+.res h2{font:400 32px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 8px}
+.warn{color:#b5533c;font-weight:700}.mut{color:var(--mut)}
+.foot{margin-top:56px;padding-top:18px;border-top:1px solid var(--sand);font-size:14px;color:var(--mut)}
+@media print{.row,.bar{display:none}body{background:#fff}.res{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main id="m"></main>
+<script>
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const LV=[['Getting Started','A1','Greetings and Introductions'],['Building Basic Communication','A2','Asking for Directions'],['Expanding Your Language Skills','B1','Communicating at Work'],['Developing Fluency and Understanding','B2','News and Current Events'],['Mastering Advanced English','B2+/C1','Idioms and Expressions'],['Precision and Nuance','B2+/C1','Certainty, Hedging, and Tact'],['Professional and Public Life','C1','Negotiating and Leading Meetings'],['Ideas and Society','C1','Technology and Society'],['Language Artistry','C1/C2','Advanced Grammar for Style'],['Mastery','C2','Critical Thinking and Analyzing Texts']];
+const COL=['#59634D','#1F7A6B','#2B64A8','#7B3F8C','#A5640F'];
+const PT=[
+[1,'She ___ my sister.',['is','are','am']],[1,'What time ___ you get up?',['do','does','are']],[1,'This is my friend. ___ name is Karim.',['His','Her','Their']],
+[2,'Could you tell me where ___?',['the station is','is the station','the station']],[2,'I’d ___ a coffee, please.',['like','want to','am like']],[2,'We ___ to the beach yesterday.',['went','go','goed']],
+[3,'I’m afraid I ___ come to the meeting.',['can’t','don’t','am not']],[3,'This phone is ___ than that one.',['cheaper','more cheap','cheapest']],[3,'If it rains, we ___ at home.',['will stay','would stay','stayed']],
+[4,'She said that she ___ tired.',['was','is','will be']],[4,'The festival ___ every spring.',['is celebrated','celebrates','celebrating']],[4,'If I ___ you, I’d call them.',['were','am','will be']],
+[5,'She ___ in this city for ten years, and she still lives here.',['has lived','lived','is living']],[5,'Despite ___ tired, he finished the race.',['being','he was','to be']],[5,'“It’s a piece of cake” means it is ___.',['very easy','very expensive','very late']],
+[6,'Their car is gone and the lights are off. They ___ have left.',['must','mustn’t','can’t']],[6,'When I arrived, the film ___.',['had already started','already started','was already start']],[6,'Do you know where ___?',['she lives','does she live','she does live']],
+[7,'We won’t sign ___ you lower the price.',['unless','provided','if not']],[7,'Sales rose ___ 250 units from 200.',['to','by','at']],[7,'Which sentence is the most formal?',['We received numerous complaints.','We got loads of complaints.','We got a lot of complaints.']],
+[8,'By 2040, technology ___ most jobs.',['will have changed','will change','changes']],[8,'The delay was ___ heavy snow.',['due to','because','so']],[8,'She advised me ___ more.',['to read','reading','read']],
+[9,'Never ___ such a beautiful view.',['have I seen','I have seen','did I seen']],[9,'It was Maria ___ found the mistake.',['who','what','whose']],[9,'The film was ___ breathtaking.',['absolutely','very','fairly']],
+[10,'The study shows a ___ between sleep and mood, but not a cause.',['correlation','causation','conclusion']],[10,'The author ___ that the plan failed, but never says so directly.',['implies','infers','insists']],[10,'Had I known about the problem, I ___ earlier.',['would have acted','would act','will act']]];
+const e=x=>String(x||'').replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+function render(){const a=st.get('ptA',{}),show=st.get('ptS',false),name=st.get('ptN',''),n=Object.keys(a).length;
+const S=Array.from({length:10},(_,l)=>PT.reduce((s,q,i)=>s+(q[0]==l+1&&a[i]===0?1:0),0));const f=S.findIndex(x=>x<2),done=f<0,lvl=done?10:f+1,I=LV[lvl-1];
+document.getElementById('m').innerHTML=`<span class='tag'>For students</span><h1>Placement test</h1><p class='lead'>This test shows which level of Your Way to Fluency is right for you. Choose the best answer for each question. Do not use a dictionary or a translator. If you are not sure, choose the answer that sounds best. It takes about 20 minutes.</p>
+<label>Your name (optional)<br><input type='text' data-n value='${e(name)}'></label>
+<div class='bar' aria-hidden='true'><i style='width:${Math.round(n/PT.length*100)}%'></i></div><p class='mut'>${n} of ${PT.length} answered.</p>
+${PT.map((q,i)=>`<div class='q' style='--c:${COL[i%5]}'><b>${i+1}. ${q[1]}</b>${[0,1,2].map(m=>(m+i)%3).map(j=>`<label class='c'><input type='radio' name='p${i}' data-p='${i}' value='${j}' ${a[i]===j?'checked':''}><span>${q[2][j]}</span></label>`).join('')}</div>`).join('')}
+<div class='row'><button class='btn solid' data-act='show'>See my level</button><button class='btn' data-act='reset'>Start again</button></div>
+${show&&n==PT.length?`<div class='res'><h2>${name?e(name)+', start':'Start'} at Level ${lvl}</h2><p>${done?'You answered the Level 10 questions well. Start Part 2, Level 10, or ask your teacher about the Final Assessment.':`Part ${lvl<6?1:2}, Level ${lvl}: ${I[0]} (${I[1]}). Begin with Chapter ${(lvl-1)*3+1}: ${I[2]}.`}</p>${S.map((s,l)=>`<div>Level ${l+1} <span style='letter-spacing:2px'>${'\u25cf'.repeat(s)}${'\u25cb'.repeat(3-s)}</span></div>`).join('')}</div><p>Show this result to your teacher. Your teacher will confirm your level with a short speaking check.</p>`:show?`<p class='warn'>Please answer every question first.</p>`:''}
+<p class='foot'>Designed by Kenzy Othman. Copyright preserved.</p>`}
+document.addEventListener('click',t=>{const b=t.target.closest('[data-act]');if(!b)return;if(b.dataset.act=='show')st.set('ptS',true);else{st.set('ptA',{});st.set('ptS',false)}render();window.scrollTo(0,b.dataset.act=='show'?document.body.scrollHeight:0)});
+document.addEventListener('change',t=>{const x=t.target;if(x.dataset.p!==undefined){const a=st.get('ptA',{});a[x.dataset.p]=+x.value;st.set('ptA',a);const y=window.scrollY;render();window.scrollTo(0,y)}else if(x.dataset.n!==undefined){st.set('ptN',x.value);render()}});
+render();
+</script></body></html>
